@@ -4,7 +4,7 @@
 
 > **证据边界**：下文数字与运行结果均为维护者自述，当前 skill 审查未独立复核原始数据、代码、日志或 checkpoint。相对量经过脱敏，可解释取舍，**不足以复现全部判断或验证因果归因**。本次维护不要求提供真实数据；将来有授权证据时可逐项更新核验状态。
 
-本案例主要涉及留背景；未报告足够信息确认所有实验满足“背景与扰动同时未见”。新项目的完整任务、划分和评价规则以 [perturbation-evaluation.md](perturbation-evaluation.md) 为准。
+本案例主要涉及留背景；未报告足够信息确认所有实验满足“背景与扰动同时未见”。新项目的完整任务、划分和评价规则以 [场景评价契约](evaluation.md) 为准。
 
 ---
 
@@ -114,7 +114,7 @@
 
 - **优越性需要同任务 baseline。** 无变化、训练均值、可用输入下的线性/岭回归等在同一留出集比较；组合任务按信息条件加 additive。未超过 baseline 时可以发布负结果，不能宣称更优；继续训练需要具体新假设与预算理由。[简单 baseline 的原始比较](https://www.nature.com/articles/s41592-025-02772-6)
 - 若主张贡献来自预训练，需要可行的随机初始化或替代表示对照及相应预算。无显著差异不等于等效，也不能推论所有预训练无用。
-- 案例不构成跨 donor 或临床有效性证据；同一 control、donor 和实验造成的相关性、训练种子与生物学重复的不确定性分别处理，见 [任务契约](perturbation-evaluation.md)。
+- 案例不构成跨 donor 或临床有效性证据；同一 control、donor 和实验造成的相关性、训练种子与生物学重复的不确定性分别处理，见 [任务契约](evaluation.md)。
 
 ---
 
@@ -124,3 +124,11 @@
 - 案例曾遇路径变量缺失而解析错误；运行前核对 CLI 实际解析的数据、运行与缓存根目录。不能据此假定所有框架都有相同错误。
 - `PYTHONPATH` 按命令注入，不要全局 export；评测器常常跑在另一个 Python 版本的 venv 里。
 - 区分 micro-batch、optimizer update 和框架 `global_step` 的具体定义，不能仅凭 epoch 进度推算有效优化步；核对累积、末批与跳步行为，并在 checkpoint/日志保存相应计数。
+
+## 11. 案例的检索与配置线索
+
+任务词：virtual cell、perturbation response、single-cell perturbation、Perturb-seq、CRISPR screen、genetic/drug perturbation；分别检索 unseen context、unseen perturbation、double unseen 与 compositional generalization。scGPT、Geneformer、GEARS、cell-eval、PIE 等名称只是待核验入口，不代表当前最佳方案。
+
+旧版通用超参表曾用适配器学习率 `3e-5 / 1e-4 / 3e-4` 举例。这只是候选范围，未提供独立验证依据；不作为本案例已执行记录或其他科学任务的默认值。容量、优化器、精度和目标尺度变化时重新选择范围。
+
+本包的 [清洗说明](data-cleaning.md) 和 [评价契约](evaluation.md) 是按当前方法知识整理的场景指导，不意味着上述历史运行全部遵守或验证了这些规则。回到 [案例索引](../README.md) 判断哪些经验可迁移。

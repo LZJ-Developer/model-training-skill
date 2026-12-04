@@ -29,8 +29,7 @@
 4. **有什么可复用的？** 架构、损失、预训练权重、数据划分、评测脚本、代码许可。
 5. **已知的失败模式是什么？** 捷径学习、批次效应、标签噪声、域漂移、泄漏；这些比 SOTA 数字更有用。
 
-对虚拟细胞/扰动预测任务，先读 [perturbation-evaluation.md](perturbation-evaluation.md) 的任务契约；
-把「未见背景 / 未见扰动 / 双未见」作为独立检索面。
+先按 [科学任务契约](ai4s-tasks.md) 确定预测对象、可用信息和外推轴；单轴与联合外推分别检索，不能用相近任务名代替协议核对。
 
 **没有调研的 novelty 通常是信息不足，不是创新。**
 
@@ -42,17 +41,14 @@
 
 | 类型 | 来源 | 用途 |
 |---|---|---|
-| 生物医学文献 | PubMed、Europe PMC | 临床/生物医学同行评议文献 |
-| 预印本 | arXiv（cs.LG、cs.CV、q-bio、eess）、bioRxiv、medRxiv | 最新方法，尚未同行评议 |
-| 跨领域 | Semantic Scholar、Google Scholar、OpenReview | 引用网络、审稿意见、相邻领域 |
-| 会议 | MICCAI、RSNA、AMIA、RECOMB、ISMB；NeurIPS、ICML、ICLR、CVPR、ICCV、ECCV | 方法与强基线 |
-| 代码 | GitHub code/repo search、Papers with Code、Hugging Face | 实现、权重、复现状态 |
-| 数据/基准 | PhysioNet、TCIA、CellxGene、MoleculeNet、UniProt、PDB、ClinVar、MIMIC（需授权） | 数据规模、切分、评测协议 |
-| 临床/监管 | ClinicalTrials.gov、FDA/EMA 指南 | 终点、预期用途、报告要求 |
-| 雪球 | 论文引用/被引、作者主页、实验室页面、awesome lists | 找到检索词覆盖不到的工作 |
+| 原始论文与领域来源 | 论文原站、学会/期刊站；生物医学按需用 PubMed/Europe PMC | 核验方法、实验条件、结论与局限 |
+| 预印本与会议 | arXiv 对应学科、OpenReview；生命科学按需用 bioRxiv/medRxiv | 查找新方法，明确审稿与版本状态 |
+| 跨领域发现 | Semantic Scholar、Google Scholar、引用/被引网络 | 找相关工作，再回到原始来源 |
+| 代码与模型 | 作者 GitHub、官方项目仓库、模型发布页 | 实现、权重、许可、提交及复现状态 |
+| 数据与模拟器 | 原始数据 DOI/发布页、基准和模拟器官方仓库 | 单位、保真度、边界条件、实体身份、切分及评测协议 |
+| 实验与应用规范 | 当前科学问题对应的测量、实验或报告规范 | 确定可检验终点与允许信息；临床任务再查相应临床规范 |
 
-**相邻领域是重点**：医学影像可以从通用视觉、自监督、域适应借方法；组学可以从图学习、因果推断、时间序列借；
-临床表格可以从生存分析、因果推断、缺失数据文献借。只搜本领域，会漏掉最可迁移的做法。
+相邻领域按共同结构寻找：动力学可借系统辨识与数值分析，材料图模型可借对称性与几何学习，稀疏观测可借逆问题与缺失数据方法。方法相似不保证科学假设、噪声模型和评测协议可迁移。
 
 ---
 
@@ -62,12 +58,12 @@
 
 | 面 | 示例查询词 |
 |---|---|
-| **任务** | perturbation response prediction、lesion segmentation、readmission prediction、variant effect prediction |
-| **模态** | single-cell RNA-seq、chest X-ray、3D CT、EHR、spatial transcriptomics |
-| **方法** | graph neural network、transformer、state space model、survival model、self-supervised、contrastive |
-| **数据/基准** | 数据集名、benchmark 名、challenge 名 |
-| **评测** | AUROC、AUPRC、Dice、HD95、C-index、calibration、external validation |
-| **失败/相邻** | shortcut learning、batch effect、domain shift、label noise、class imbalance、causal inference、time series、missing data |
+| **任务** | surrogate modeling、inverse problems、system identification、materials property prediction、perturbation response |
+| **观测/表示** | field、trajectory、point cloud、molecular graph、spectra、single-cell |
+| **方法** | neural operator、equivariant network、hybrid modeling、graph learning、self-supervised learning |
+| **数据/基准** | 数据集名、模拟器版本、benchmark/challenge 名 |
+| **评测** | rollout stability、conservation error、parameter recovery、OOD generalization、calibration |
+| **失败/相邻** | discretization error、non-identifiability、shortcut learning、domain shift、label noise、causal inference |
 
 再加三类限定词：
 
@@ -77,7 +73,7 @@
 
 **查询组合**：任务 × 方法、模态 × 失败模式、数据 × 评测。不要只用「任务 + SOTA」。
 
-**虚拟细胞/扰动预测的补充词**：virtual cell、perturbation response、single-cell perturbation、Perturb-seq、CRISPR screen、genetic perturbation、drug perturbation、unseen context、unseen perturbation、double unseen、compositional generalization、scGPT、Geneformer、GEARS、cell-eval、PIE。把「未见背景 / 未见扰动 / 双未见」当成三个独立检索面。
+场景词表只在相应任务使用；例如虚拟细胞词表保留在 [案例包](cases/virtual-cell/README.md)，不加入每次科学训练的默认查询。
 
 ---
 
@@ -96,9 +92,9 @@
 
 筛选时逐项检查：
 
-- **数据重叠**：是否同一批患者、骨架或基因区域？测试内容若进入某方法的训练/选择，可能污染比较；共用同一未污染测试集反而有利于配对比较，仍须核对数据版本与协议。
-- **切分单元**：患者级、切片级、供体级、骨架级、染色体级？和你的 G0 一致吗？
-- **指标口径**：AUROC 还是 AUPRC？阈值怎么定？有没有校准？外部验证？
+- **数据重叠**：是否同一轨迹/实验、系统/材料家族或测量重发布？测试内容若进入某方法的训练/选择，可能污染比较；共用同一未污染测试集反而有利于配对比较，仍须核对数据版本与协议。
+- **切分单元**：系统级、轨迹级、参数区间、几何或时空域？是否匹配 G0 的外推主张？
+- **指标口径**：逐点误差、长程稳定性、性质/结构误差还是决策效用？单位、归一化、阈值和校准如何定义？
 - **代码与许可**：能跑吗？许可证允许商用/修改吗？依赖是否可安装？
 - **算力**：它训练用了多少 GPU？你的预算能复现吗？
 - **负结果**：有没有报告「这个方法在这个任务上不行」？如果有，先别重复。
@@ -145,10 +141,10 @@
 |---|---|
 | 候选架构/预训练权重 | 任务卡；`htca-bboc.md` 与 `recipes.md` 的有条件建议 |
 | 已发表基线/强基线 | G2；先核对数据重叠与评测口径，再复现或解释为什么不可比 |
-| 指标、阈值、校准、外部验证口径 | `perturbation-evaluation.md` §5–6 |
-| 评测器版本与配置 | `perturbation-evaluation.md` §5；固定 commit 与 metric 配置 |
+| 指标、阈值、校准、外部验证口径 | [ai4s-tasks.md](ai4s-tasks.md) 与任务卡的目标/外推定义 |
+| 评测器版本与配置 | [run-artifacts.md](run-artifacts.md)；固定 commit、配置、单位与汇总规则 |
 | 切分单元、泄漏风险 | G0；`data-cleaning.md` |
-| 已知负结果 | `case-study-perturbation.md`；不要重复，除非你改变了关键变量并说清是哪一个 |
+| 已知负结果 | 原始论文与当前实验台账；重试须指出改变了哪个关键变量，相关案例仅作线索 |
 | 数据和代码许可 | 训练前确认；商用/再分发限制 |
 | 失败模式 | 写进预测表和 caveat |
 
@@ -165,7 +161,7 @@
 ## 9. 记录与引用
 
 - 调研日志与训练产物放在一起：`outputs/<date>_<slug>/research-log.md`，或仓库的 `docs/research/`。
-- `run.md` 的 `caveat` 里引用调研结论：「未与 X 的协议对齐」「Y 的数据与我们有重叠，数字不可比」。
+- `run.md` 的 `caveat` 里引用调研结论：「未与 X 的协议对齐」「Y 的训练包含本次留出对象，外推口径不同」。
 - 引用必须可核验：DOI/URL + 访问日期；不要凭记忆写引用。
 - 预印本要标注「preprint，未经同行评议」；不要把它写成已确立结论。
 - 付费文献：用摘要/机构访问；不要绕过付费墙，也不要编造全文内容。
@@ -180,7 +176,7 @@
 | 只看 SOTA/第一页 | 漏掉负结果、消融、评测协议和代码 |
 | 只读摘要就引用 | 方法/切分/指标可能和你的任务不兼容 |
 | 不查代码和许可 | 论文能跑 ≠ 代码能跑；许可可能限制使用 |
-| 用别人的数字不核对切分 | 数据重叠/切分不同，数字不可比 |
+| 用别人的数字不核对切分 | 训练污染、切分或评价口径差异可能破坏比较；共用未污染测试集本身不是问题 |
 | 忽略负结果 | 重复已知条件下失败的实验而不解释改变了什么；单次负结果不排除整个方法族 |
 | 没检索就声称 novelty | 通常是信息不足，不是创新 |
 | 凭记忆写引用 | 容易编造或张冠李戴 |

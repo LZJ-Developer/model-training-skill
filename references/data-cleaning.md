@@ -1,6 +1,6 @@
 # 科学数据清理与表示契约
 
-清理是可重建的变换，不是为了让分数好看而删掉困难样本。按 [ai4s-tasks.md](ai4s-tasks.md) 选择任务契约；生物医学再读 [biomedical-tasks.md](biomedical-tasks.md)；只有单细胞/扰动任务继续读取 [single-cell-cleaning.md](single-cell-cleaning.md)。
+清理是可重建的变换，不是为了让分数好看而删掉困难样本。按 [ai4s-tasks.md](ai4s-tasks.md) 选择任务契约；生物医学再读 [biomedical-tasks.md](biomedical-tasks.md)；具体场景的处理示例由 [案例索引](cases/README.md) 按需路由。
 
 ## 1. 来源、单位与对应关系
 

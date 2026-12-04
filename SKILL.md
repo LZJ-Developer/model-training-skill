@@ -7,11 +7,11 @@ metadata:
   skill-author: LZJ-Developer
 ---
 
-# AI4S 科学模型训练
+# 面向科学问题的模型训练
 
 用成本较低的证据决定下一步训练，而不是把一次经验当成所有项目的硬门槛。
 围绕可检验的科学问题组织训练：先定义科学目标、观测与部署信息、已知规律、独立单位和外推范围，再选择表示、架构与优化方法。
-生物医学是领域分支，虚拟细胞是其按需实例；不把任一案例的表示、切分或阈值变成全域要求。
+AI4S（AI for Science）在这里指用模型解决可检验的科学问题。共用的是证据流程；具体表示、切分、阈值与评价对象由任务决定。
 重点是科学证据与模型设计，不覆盖常规 LLM 后训练操作大全；科学任务中的语言模型同样适用这些证据要求。
 
 ## 从当前状态开始
@@ -47,9 +47,13 @@ metadata:
 
 按 [ai4s-tasks.md](references/ai4s-tasks.md) 选择预测、模拟代理、逆问题、动力学或实验设计契约；
 仅生物医学任务继续读取 [biomedical-tasks.md](references/biomedical-tasks.md)。
-单轴留出成功不等于多个轴同时外推成功。仅扰动预测读取 [perturbation-evaluation.md](references/perturbation-evaluation.md)。
+单轴留出成功不等于多个轴同时外推成功。需要具体示例时读取 [案例索引](references/cases/README.md)，只迁移满足当前前提的经验。
 
 ## 设计与实验：先找能区分解释的证据
+
+遇到设计空间不清、知识注入、压缩/计算分配或负结果归因，先从 [研究提示卡](references/research-prompts.md) 选 1–2 张。
+把维护者 insight 落成“候选空间与前提 → 可排除的解释 → 最小区分实验 → 预算内决定”，不只是复述观点。
+缩小解空间须保留合法反例；硬约束、软偏好与已确认事实分开记录。
 
 架构/目标设计时，检查已知知识适合进入数据、表示、架构/求解器、loss 还是输出约束；训练代理不自动等于科学效用。
 表征保留什么、对称性与约束如何作用、已知模型加学习残差的风险见 [scientific-design.md](references/scientific-design.md)。
@@ -157,18 +161,17 @@ embedding 内容探针只是其中一个适配器，不把全零或文件检查�
 
 | 当前需要 | 读取 |
 |---|---|
+| 用问题提示限定设计空间、判断保留信息、选择约束位置或避免负结果误归因 | [research-prompts.md](references/research-prompts.md)，按瓶颈选 1–2 张 |
 | 定义科学预测、模拟代理、逆问题、动力学或实验设计 | [ai4s-tasks.md](references/ai4s-tasks.md) |
 | 知识复用、表征保留、混合残差、软硬约束与闭环效用 | [scientific-design.md](references/scientific-design.md) |
 | 设计架构实验、诊断负结果、处理交互与有界超参适配 | [mechanism-experiments.md](references/mechanism-experiments.md) |
 | 仅生物医学：按影像、组学、临床、分子或多模态选择契约与评测 | [biomedical-tasks.md](references/biomedical-tasks.md) |
 | 开始新任务/新模态、找基线/代码、判断 novelty | [literature-search.md](references/literature-search.md) |
 | 流程正常但结果可疑；设计跨数据、计算、训练与评测边界的静默故障检查 | [silent-failures.md](references/silent-failures.md) |
-| 定义虚拟细胞未见背景、未见扰动、双未见任务；设计切分、基线和指标 | [perturbation-evaluation.md](references/perturbation-evaluation.md) |
 | 外部 embedding/缓存内容体检、实际 loader 覆盖、启动阻断或静默数据故障复盘 | [payload-integrity.md](references/payload-integrity.md) |
 | 通用清洗、表示、QC、切分与清洗验收 | [data-cleaning.md](references/data-cleaning.md) |
-| 单细胞/组学的 AnnData、HVG、pseudobulk、DE 与扰动语料清洗 | [single-cell-cleaning.md](references/single-cell-cleaning.md) |
 | NaN、尖峰、平台期、梯度、泄漏、随机化对照与差值可信度 | [diagnostics.md](references/diagnostics.md) |
 | 精度、优化、累积、调度、容量与资源估计 | [recipes.md](references/recipes.md) |
 | 配置、运行产物、实验归因、恢复与复现交付 | [run-artifacts.md](references/run-artifacts.md) |
 | 架构改动涉及的信息路径、计算代价和训练部署匹配 | [htca-bboc.md](references/htca-bboc.md)，按需使用的启发式，不作创新资格门槛 |
-| 一个有局限的脱敏案例，理解指标分解、零对照与负结果 | [case-study-perturbation.md](references/case-study-perturbation.md)，不把案例数值当成通用阈值 |
+| 需要具体案例：区分科学问题、局部实现、可迁移原则与证据范围 | [案例索引](references/cases/README.md)，按任务选读，不继承案例阈值 |
