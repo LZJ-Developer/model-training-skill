@@ -17,7 +17,7 @@
 
 - 阅读顺序改为：一句定位 → 问题与产物 → 安装和首次调用 → 核心研究思路 → 场景示例 → 实际试用 → 深入资料与贡献。
 - 用研究者面对的问题组织导航，替换首页完整目录树和逐文件解释。
-- 将安装作用域、固定 SHA、更新、回退等进阶操作移到 [安装指南](installation.md)。首页使用可直接执行的现有分支安装命令；PR 合并后再切换默认分支说明。
+- 将安装作用域、固定 SHA、更新、回退等进阶操作移到 [安装指南](installation.md)。首页提供可直接执行的安装命令；试用阶段指向 PR 分支，合并时切换为默认分支。
 - 保留知识复用、任务相关信息、约束位置和负结果归因四个识别度最高的观点，七张提示卡作为进一步使用入口。
 - 用已有的合成评价器排障试用展示工作方式。标题和正文保留合成任务语境，完整方法与局限链接到 [试用记录](skill-creator-review.md)。
 - 单元测试、校验器范围、跳过原因和跨平台情况继续由贡献与评估文档维护，避免在每段功能介绍后重复解释。
@@ -53,4 +53,4 @@
 
 终稿读者指出完整试用数据、复现步骤和其他领域结果需进一步资料；这些属于深入实现与验证，未阻碍其复述核心用途、行动与价值。本轮采用三名独立读者，每人只看对应版本；终稿要求更短复述，不将回答长度差异视为理解质量差异。
 
-原始材料：[作者预期](../evals/results/reader-first-2026-12-05/author-intent.txt)、[首轮复述](../evals/results/reader-first-2026-12-05/v1/reader.txt)、[第二轮复述](../evals/results/reader-first-2026-12-05/v2/reader.txt)、[终稿复述](../evals/results/reader-first-2026-12-05/final/reader.txt)、[文件清单与哈希](../evals/results/reader-first-2026-12-05/manifest.json)。终稿阅读快照与当前 README 字节一致。
+原始材料：[作者预期](../evals/results/reader-first-2026-12-05/author-intent.txt)、[首轮复述](../evals/results/reader-first-2026-12-05/v1/reader.txt)、[第二轮复述](../evals/results/reader-first-2026-12-05/v2/reader.txt)、[终稿复述](../evals/results/reader-first-2026-12-05/final/reader.txt)、[文件清单与哈希](../evals/results/reader-first-2026-12-05/manifest.json)。终稿阅读快照对应 `b3ae863` 的 README。合并时仅移除临时 PR 状态说明，并将克隆命令切换为默认分支；其余正文保留盲读版本。

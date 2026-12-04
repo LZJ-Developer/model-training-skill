@@ -20,10 +20,10 @@ Skill 是一套供 AI 编程助手按需读取的指令、参考资料和辅助�
 
 ## 快速开始
 
-准备好 Git 和支持 skill 的 Codex 或 Claude Code。AI4S 版本目前在 [PR #3](https://github.com/LZJ-Developer/model-training-skill/pull/3)，在存放训练项目代码的目录中运行以下命令：
+准备好 Git 和支持 skill 的 Codex 或 Claude Code。在存放训练项目代码的目录中运行以下命令：
 
 ```bash
-git clone --branch codex/silent-training-contracts https://github.com/LZJ-Developer/model-training-skill.git .agents/skills/model-training
+git clone https://github.com/LZJ-Developer/model-training-skill.git .agents/skills/model-training
 ```
 
 Claude Code 将末尾目录换为 `.claude/skills/model-training`。已有安装的更新、用户级安装与固定版本见 [安装指南](docs/installation.md)。

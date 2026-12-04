@@ -11,15 +11,15 @@
 
 任选一个作用域。路径与调用方式依据 [Codex 官方文档](https://learn.chatgpt.com/docs/build-skills) 和 [Claude Code 官方文档](https://code.claude.com/docs/en/skills)。
 
-## 安装当前 AI4S 分支
+## 安装
 
 在训练项目根目录执行，命令适用于 Bash 和 PowerShell：
 
 ```bash
-git clone --branch codex/silent-training-contracts https://github.com/LZJ-Developer/model-training-skill.git .agents/skills/model-training
+git clone https://github.com/LZJ-Developer/model-training-skill.git .agents/skills/model-training
 ```
 
-Claude Code 替换目标目录为 `.claude/skills/model-training`；用户级安装则使用表中的用户目录。当前 AI4S 改动在 [PR #3](https://github.com/LZJ-Developer/model-training-skill/pull/3)，合并后可改用默认分支。
+Claude Code 替换目标目录为 `.claude/skills/model-training`；用户级安装则使用表中的用户目录。命令获取仓库默认分支 `main`。
 
 也可下载所选分支的 ZIP，将解压目录改名为 `model-training`，放入对应位置。若希望将 skill 一起提交到训练项目，使用不含内层 `.git` 的 ZIP 文件快照，或明确作为 Git submodule 管理。
 
