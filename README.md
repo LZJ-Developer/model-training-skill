@@ -1,10 +1,10 @@
 # model-training
 
-**面向科学问题的模型训练 skill：把研究直觉变成可检验的模型与实验。**
+**面向 AI4S 的模型训练 skill：把研究直觉变成可检验的模型与实验。**
 
-Skill 是一套供 AI 编程助手按需读取的指令、参考资料和辅助脚本。本项目把科学建模与实验中的经验交给 Codex、Claude Code：助手结合当前项目的代码、数据和结果，帮助研究者选择模型、设计实验、执行训练和定位问题。
+本项目把科学建模与模型训练实验中的经验交给 Codex、Claude Code：助手结合当前项目的代码、数据和结果，帮助研究者选择模型、设计实验、执行训练和定位问题。
 
-适用于 **AI4S（AI for Science，用 AI 研究科学问题）**：动力学与物理模拟、化学与材料、生物医学，以及联合使用图像、序列和实验观测的任务。重点是科学规律如何进入模型、实验如何支持判断；语言模型的指令微调等具体操作可配合专项训练指南。
+适用于 **AI4S（AI for Science，用 AI 研究科学问题）**：动力学与物理模拟、化学与材料、生物医学，以及联合使用图像、序列和实验观测的任务。重点是把科学问题和领域知识转化为可训练的模型，并用实验结果指导下一步训练。
 
 [快速开始](#快速开始) · [使用示例](#使用示例) · [研究提示卡](references/research-prompts.md) · [案例](references/cases/README.md) · [参与贡献](CONTRIBUTING.md)
 
@@ -39,7 +39,7 @@ Claude Code 将末尾目录换为 `.claude/skills/model-training`。已有安装
 
 Codex 可用 `$model-training`，Claude Code 可用 `/model-training` 显式调用。方案讨论可以从问题描述开始；执行或排障时，给出代码、数据样例和日志的实际路径，或粘贴关键片段。说明需要方案、修改代码还是运行实验，并给出预算，例如“一张现有 GPU、两小时”。助手沿用项目的训练框架与环境。
 
-## 这套 skill 的研究思路
+## 这套 skill 如何指导模型训练
 
 **先决定在哪个空间里搜索。** 建模首先要选择输入特征、候选模型和允许的解。已知方程、几何结构与领域关系能缩小这些选择：例如，已有动力学模型解释主要趋势时，可以保留它，让网络学习尚未解释的部分。
 
@@ -109,9 +109,9 @@ Codex 可用 `$model-training`，Claude Code 可用 `/model-training` 显式调�
 
 欢迎通过 [Issue](https://github.com/LZJ-Developer/model-training-skill/issues) 分享真实训练中遇到的问题，或提交提示词改进、跨领域案例和可复现的小检查。描述“什么任务、遇到什么现象、什么证据改变了判断”，有助于把个人经验沉淀成可复用的方法。
 
-开发与本地验证见 [贡献指南](CONTRIBUTING.md)，行为评估与已执行记录见 [评估说明](evals/README.md)。GitHub Actions 保持关闭。
+开发与本地验证见 [贡献指南](CONTRIBUTING.md)。
 
-项目由 [LZJ-Developer](https://github.com/LZJ-Developer) 维护。设计参考 Hugging Face、ml-debug、K-Dense 与 Orchestra 的相关工作，来源及取舍见 [调研记录](docs/skill-research.md)；README 展示方式的比较见 [README 调研](docs/readme-design.md)。
+项目由 [LZJ-Developer](https://github.com/LZJ-Developer) 维护。
 
 ## License
 
