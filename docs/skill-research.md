@@ -55,4 +55,6 @@ AI4S 还需补充观测/模拟、单位/参考系、初边值、逆问题可识�
 
 维护者运行 `python scripts/validate_skill.py`、`python -m unittest discover -s tests -v` 和 `git diff --check`；实际结果以本次 PR 检查和提交记录为准。结构校验覆盖元数据、相对文件链接和 eval schema，不覆盖锚点与宿主发现。
 
+本次 Windows 本机结果：29 项 unittest 中 28 通过、1 项因符号链接创建权限不足跳过；hardlink 保护已通过。skill-creator 快速校验、仓库校验和 diff 检查通过。新增工作流推送后，GitHub API 显示仓库 Actions `enabled=false`，没有产生 CI run；未更改仓库级设置，也未宣称 Linux/托管 Windows 验证通过。
+
 未在本次完成：所有模态的真实训练、真实受限数据复现、跨模型/宿主的自动触发率和独立行为胜率测试。本次新增行为用例尚未作为盲测运行，不填入通过率。二维 `.npy` 探针的合成故障注入也不能证明影像、EHR 或分子管线已经接入检查。实际接入由宿主项目完成并验证失败传播。
