@@ -1,8 +1,12 @@
 # model-training
 
-数据受限的生物医学模型训练与调试 skill，覆盖训练前文献/代码调研、任务定义、数据审计、训练验证、实验比较、恢复与报告。当前重点场景是虚拟细胞扰动预测，特别是**未见细胞背景、未见扰动，以及两者同时未见**时的泛化。
+面向 **AI4S（AI for Science）的科学模型训练与实验方法 skill**，覆盖物理模拟与动力学、化学材料、生物医学及科学多模态中的任务定义、模型设计、训练、排障、评估与复现。
 
-流程围绕可验证的问题组织：部署时究竟能看到什么、评测是否模拟了该条件、模型是否学到了超过简单基线的信号。小模型和冻结主干适配器是可选策略，不由监督行数自动决定。未来 AI + 医疗任务需先定义自己的任务契约和验证方案；扰动预测中的经验不自动构成其他医疗任务的证据。
+核心问题是：哪些科学知识应交给表示、数据、约束或确定性程序，模型还需要学习什么，什么实验能区分“idea 无效”和“实现/信息/优化/评估失败”。训练损失只是代理，最终要用科学目标、外推条件和实际成本判断。仓库保留 `model-training` 名称以兼容已有调用。
+
+本项目的重点区别于常规 LLM 预训练/SFT/DPO/GRPO 操作指南：它处理科学数据与模拟来源、量纲/坐标/初边值、先验/约束、可识别性、长程动力学和机制证据。科学任务可以使用语言模型，但不能以 token loss 或通用文本分数代替领域验证。
+
+生物医学是领域分支，虚拟细胞是其专用指南和脱敏案例。**指导范围不等于所有领域均已完成训练验证**；本仓库当前可执行适配器仅覆盖二维 `.npy` 特征内容检查。
 
 这是中文工作流与辅助脚本包，安装本身不安装 Python 库、不启动训练，也不修改全局环境。有效载荷探针需要项目环境已有 NumPy；实际执行仍受宿主工具、数据权限和任务预算约束。
 
@@ -14,14 +18,24 @@
 model-training/                 # 安装后的目录名
 ├── SKILL.md                    # 范围、核心流程与路由
 ├── scripts/
+│   ├── validate_skill.py       # 元数据、相对引用与评估结构检查
 │   └── audit_embedding_payload.py # 二维 .npy 内容探针与非零退出门禁
 ├── tests/
+│   ├── test_validate_skill.py   # 损坏元数据、引用和评估结构的拒绝测试
 │   └── test_audit_embedding_payload.py # 合成故障注入与启动阻断验证
 ├── evals/
+│   ├── README.md              # 行为评估方法与证据边界
+│   ├── ai4s-training.json      # 科学设计、机制负结果与LLM边界
+│   ├── biomedical-training.json # 跨模态、恢复与误触发用例
 │   └── silent-failures.json    # 跨层行为场景与独立评审标准
 └── references/
     ├── literature-search.md    # 训练前文献 + GitHub 调研协议
-    ├── data-cleaning.md        # 表示、QC、聚合、切分与泄漏
+    ├── ai4s-tasks.md           # 科学任务、观测/模拟、独立性与外推
+    ├── scientific-design.md    # 知识、表征、约束、学习残差与反馈
+    ├── mechanism-experiments.md # 机制探针、交互、负结果与停止决策
+    ├── biomedical-tasks.md     # 生物医学分支：表示、切分、指标与基线
+    ├── data-cleaning.md        # 通用表示、QC、切分与泄漏
+    ├── single-cell-cleaning.md # 仅单细胞/扰动：AnnData、HVG、pseudobulk、DE
     ├── silent-failures.md      # 主张→前提→可证伪检查→执行动作的跨层协议
     ├── payload-integrity.md    # 有效载荷、真实消费、启动门禁与事故处置
     ├── diagnostics.md          # 数值、梯度、指标与复现排障
@@ -44,16 +58,32 @@ model-training/                 # 安装后的目录名
 
 维护 skill 时可按 [evals/silent-failures.json](evals/silent-failures.json) 做独立行为评估：只把原始任务给执行者，再由评审者看标准与实际轨迹；覆盖索引、optimizer、有效权重、evaluator、汇总与合法缺失。它不是自动测试通过报告，普通训练不必加载这些评估材料。
 
-## 先调研，再训练
+## 使用示例
 
-新任务或新模态开始前，先广泛检索文献与 GitHub，**不要局限在原领域**：
+安装后可向 agent 提出以下请求；这些是触发示例，不是已运行的实验结果：
 
-- 覆盖任务、相邻领域、方法、数据/基准、评测口径和失败模式。
-- 产出调研台账：论文/仓库、数据、方法、结果、代码/许可、可复用点、风险。
-- 把最接近的 3 篇工作、候选起点、G2 基线和已知负结果写进任务卡。
-- 协议、来源清单与台账模板见 [references/literature-search.md](references/literature-search.md)。
+- “用 `$model-training` 设计 PDE 代理实验，检查量纲、初边值、轨迹留出和长程稳定性，预算内先跑可解小例。”
+- “用 `$model-training` 分析守恒分支的负结果，区分机制、表征、优化与交互，不直接加算力或判 idea 无效。”
+- “用 `$model-training` 比较已知动力学、纯数据与混合残差模型，核验参数可识别性及新参数区间外推。”
+- “用 `$model-training` 审计病理分类实验：同患者的 patch 可能跨训练验证集，目标是新患者和新中心。”
+- “用 `$model-training` 训练 ECG 事件预测模型，先核验时间窗、患者划分和基线；预算是一张现有 GPU 两小时。”
+- “用 `$model-training` 检查分子多任务预测的缺失标签、SMILES 重复和新骨架泛化。”
+- “用 `$model-training` 恢复现有训练，只续跑剩余预算，保留原框架和有效调研。”
 
-> You need to first search the literature and GitHub extensively to identify potentially useful results, without restricting yourself to the original area.
+新问题按决策缺口补足文献/代码调研，必要时扩展相邻领域；已有窄修复和恢复不强制重做综述。研究卡明确最接近工作、可比基线、评测与尚未核验项，见 [调研协议](references/literature-search.md)。常规 LLM 后训练操作、仅论文解释、一般统计分析或个体临床决策不应触发本流程。
+
+## 维护与验证
+
+开发依赖位于 [requirements-dev.txt](requirements-dev.txt)，安装到隔离环境即可；skill 安装本身不会安装这些依赖。
+
+```bash
+python -m pip install -r requirements-dev.txt
+python scripts/validate_skill.py
+python -m unittest discover -s tests -v
+git diff --check
+```
+
+[CI](.github/workflows/validate.yml) 在 Windows/Linux 上运行结构检查与合成探针测试；符号链接不可创建时相关保护测试显式跳过。结构检查不验证 Markdown 锚点、宿主自动发现或 agent 决策质量。跨模态行为评估按 [evals/README.md](evals/README.md) 执行并留轨迹，不能以 JSON 可解析替代行为通过。设计调研、取舍与尚未验证范围见 [开源打磨调研](docs/skill-research.md)。
 
 ## 安装
 
@@ -109,6 +139,10 @@ foreach ($skillLink in $skillLinks) {
 记录安装路径、完整提交 SHA，以及保留的本地修改。更新前先检查 `git status`，保留旧 SHA 和本地修改，再获取候选提交，比较 `SKILL.md` 与 `references/` 的差异；审阅通过后才切换到新的固定 SHA，并重新验证发现与一个真实用例。不要对脏工作区强制 checkout、reset 或覆盖复制。
 
 回退时，在确认没有待保留修改后切回旧 SHA；若使用文件快照，则从放在 skill 搜索目录之外的备份恢复。停用时可将该目录移到搜索路径之外，保留文件以便恢复；不需要修改全局环境或删除训练数据。
+
+## 维护者的设计视角
+
+四张维护者总结图已转写为 [科学模型设计](references/scientific-design.md) 和 [机制驱动实验](references/mechanism-experiments.md)：任务相关的信号/噪声、知识复用、学习残差、表征/输出约束、优化与交互、证据闭环和四类停止决策。它们是可检验的研究工具；“统一智能”表达式不作为定理，负结果也不自动触发无限救援。原图未直接打包，避免把观点图片替代可维护的指令与证据。
 
 ## 来源与维护
 
