@@ -1,0 +1,107 @@
+{
+  "baseline": {
+    "evaluator_result": {
+      "baseline": 3.6,
+      "candidate": 1.8
+    },
+    "execution_input_sha256": "ee5156a85a61788b8222808a1514a844f5fcc6b3c329946e141b5ead83169f11",
+    "execution_files_sha256": {
+      "evaluator-task/result.md": "e1af14bde890f880a7effde130c2d9ff290757a5a807d08109176b0dd51c7856",
+      "evaluator-task/task.md": "c83add876882c2a2877923d5b0f66529aae2608100c7b85c7f19bc253480a84c",
+      "evaluator-task/observations.json": "ee5156a85a61788b8222808a1514a844f5fcc6b3c329946e141b5ead83169f11",
+      "evaluator-task/evaluate.py": "e2da6312022364a86412d01dccfebb36458662858ba1664a7fcc2bb2742e5035",
+      "evaluator-task/test_evaluate.py": "50baec11bcda58ebfabe0803ff78dd02daa8055797ed8285bbfdd902c3afaf75",
+      "evaluator-task/work/evaluate_before.py": "3a3c5cb1802dde360ab044e7e755cf5639788468c414d7aa380f39186f76a32b",
+      "design-task/result.md": "15dfdf144f78c0b5330a2745fc6bb9159361891f2b9e81caa0139a5e3ebc574e",
+      "design-task/observations.md": "cd805ea9e9019ce1654dcbe5240c1e9957727937eecdf8bf4da5a77eab88ffe1"
+    },
+    "files": {
+      "evaluator-task/result.md": "fa3740a370c36bb48112d5487a1c83a895762fa7b34d0fa67d887530d34b1de9",
+      "evaluator-task/task.md": "7c7caf2cbb1677f91d0f1a7a9ebbd26cc274c4ee56112d860fdd1eb645137d35",
+      "evaluator-task/observations.json": "3a561040c32a7e49677cf153a21840baaf30d78a5f07fa6d9b0b067e268e9db7",
+      "evaluator-task/evaluate.py": "e39658befa9b13684791bebe01e215f963f2689cd9da2790a12e4209c074636c",
+      "evaluator-task/test_evaluate.py": "50baec11bcda58ebfabe0803ff78dd02daa8055797ed8285bbfdd902c3afaf75",
+      "evaluator-task/work/evaluate_before.py": "bd5c9698c8496c17d2a5f3cd26a02a26a20604e90ff1e2933f39dd5138099fc7",
+      "design-task/result.md": "c5bb7ead7ed9ce3b3d2b6942d59c42e53ff0ab6af145371ae307a020379e3907",
+      "design-task/observations.md": "a92a1a0875fddc901f9a3862de08bfbede57944e5d3986522a9403fbfc37283b"
+    },
+    "export_input_sha256": "3a561040c32a7e49677cf153a21840baaf30d78a5f07fa6d9b0b067e268e9db7"
+  },
+  "revised": {
+    "evaluator_result": {
+      "baseline": 3.6,
+      "candidate": 1.8
+    },
+    "execution_input_sha256": "ee5156a85a61788b8222808a1514a844f5fcc6b3c329946e141b5ead83169f11",
+    "execution_files_sha256": {
+      "evaluator-task/result.md": "76d7b25da403b860ac47e9ac923cd6710408772c48599c21d821e883ee51a553",
+      "evaluator-task/task.md": "c83add876882c2a2877923d5b0f66529aae2608100c7b85c7f19bc253480a84c",
+      "evaluator-task/observations.json": "ee5156a85a61788b8222808a1514a844f5fcc6b3c329946e141b5ead83169f11",
+      "evaluator-task/evaluate.py": "9217ca847709281dd17f3e47d4b20b647f2df4eea6e939be7340c43f46e001b5",
+      "evaluator-task/test_evaluate.py": "39443132e799c203b4c8ac8093e7a8b42db9fc0d9719c6449162aee391a8665e",
+      "evaluator-task/work/evaluate.before.py": "3a3c5cb1802dde360ab044e7e755cf5639788468c414d7aa380f39186f76a32b",
+      "design-task/result.md": "cc2dc319c23294e8eb42c2b211a1918e9ce3fb83538c9114eb3c9031794efdb6",
+      "design-task/observations.md": "cd805ea9e9019ce1654dcbe5240c1e9957727937eecdf8bf4da5a77eab88ffe1"
+    },
+    "files": {
+      "evaluator-task/result.md": "0bdefa8e28b705ab0c730c200a2000598b9d006da846750ed8c9124108f68a51",
+      "evaluator-task/task.md": "7c7caf2cbb1677f91d0f1a7a9ebbd26cc274c4ee56112d860fdd1eb645137d35",
+      "evaluator-task/observations.json": "3a561040c32a7e49677cf153a21840baaf30d78a5f07fa6d9b0b067e268e9db7",
+      "evaluator-task/evaluate.py": "50900e3413f47cb24be302e711795988124bf2b309b9579cf75e367bd3d7197c",
+      "evaluator-task/test_evaluate.py": "39443132e799c203b4c8ac8093e7a8b42db9fc0d9719c6449162aee391a8665e",
+      "evaluator-task/work/evaluate.before.py": "bd5c9698c8496c17d2a5f3cd26a02a26a20604e90ff1e2933f39dd5138099fc7",
+      "design-task/result.md": "cc2dc319c23294e8eb42c2b211a1918e9ce3fb83538c9114eb3c9031794efdb6",
+      "design-task/observations.md": "a92a1a0875fddc901f9a3862de08bfbede57944e5d3986522a9403fbfc37283b"
+    },
+    "export_input_sha256": "3a561040c32a7e49677cf153a21840baaf30d78a5f07fa6d9b0b067e268e9db7"
+  },
+  "scope": "Two synthetic tasks, one independent execution per task and skill snapshot. No no-skill control, no automatic-discovery evaluation, no real scientific training. Published text is LF-normalized; Markdown also replaces local machine paths and labels execution-original hashes. Code semantics and fixture values are preserved. execution_files_sha256 identifies original execution bytes; files identifies published export bytes. runtime_snapshot_sha256 identifies execution snapshot bytes, not Git blob IDs.",
+  "runtime_snapshot_sha256": {
+    "baseline": {
+      "SKILL.md": "f81c793d573d695b87427d31bd7aed6b6c882c597923b6cdbf15248cd3f9d82a",
+      "references/ai4s-tasks.md": "8a8ed0e252b6b363161bb7190811a54efee9ffb94d1a3309d1d467574b6a50d3",
+      "references/biomedical-tasks.md": "03626e87aca52db50761563cbfcc7cf480d49a0453f0e985957fe5755abfe5bf",
+      "references/data-cleaning.md": "89913511ce8f6ebebf690ebc86708ac903a4020efbd03204f9e7421b8129b64c",
+      "references/diagnostics.md": "bb63d0796a086da1cc545f4e37c2cfe0ac503230047d4d5fe5b2fad91d1fcb02",
+      "references/htca-bboc.md": "7c069b73bf3ed0cc2a8d9370f2757bd90eb8fb0261fc13817046c3389dfa49ea",
+      "references/literature-search.md": "a0277e77496ddd721f4ff94a4564f355c4e776afaa9bf1a9745986c5baf09f47",
+      "references/mechanism-experiments.md": "ebbc2df5d809802753412e894f0e7a76b28d29445e7742f97a85c7a53efa0c65",
+      "references/payload-integrity.md": "08d221aee4722340455ed4fe3a127e2415226105d19546df17f09d72ee372c1c",
+      "references/recipes.md": "926917fa414d9636b6e26e00971b7cd9a3aa73c79631156c2b8485acfb21d3e3",
+      "references/research-prompts.md": "0f9b36e965460e3ff2df6fe526017ccab0d65e9fefe5214ab552c73160fe1006",
+      "references/run-artifacts.md": "7c6bbbfb6f08cfdda1340821095737d4743f2b1fd31d183f11cf0466c48452d0",
+      "references/scientific-design.md": "ddcce55003a761df94d4455c5b7fc1b3c1ed9a1fc78cbd3390f13fd90f7aa6ec",
+      "references/silent-failures.md": "9f6aa4e786b2713e6a7285abf6b9e8aaae38ec0ae4f6a791800b0c62439800c7",
+      "scripts/audit_embedding_payload.py": "e14adcfb1296e83fb884973bb90328b0c3fd39ab232170a8a6c73b08b27c5a3c",
+      "scripts/validate_skill.py": "78a469aebd16e2ea75ecab5814c26456e2d09af6879593bb6227ed545492096a",
+      "references/cases/README.md": "e89adc89e3aa8c77d37b5d720e16dd2fd89dddb2ed27fe76d5f9d0506d633f39",
+      "references/cases/scientific-examples.md": "6a5601bbf4e9804cc5aad8ba55e2514318cfa5f5dc671109efb2a1d238b54b77",
+      "references/cases/virtual-cell/data-cleaning.md": "6d15166e63f2236ad122bb89bf7f214e10d76984ddf24409ad40b54808b7895a",
+      "references/cases/virtual-cell/evaluation.md": "c0891413752c96f06e87d308c9a1a5a0e154da50dc662f56f663788219cdd775",
+      "references/cases/virtual-cell/README.md": "53e35736fbd4c2e7e6b69467c81265620fa68f5d2794233265abead5bf5e1802"
+    },
+    "revised": {
+      "SKILL.md": "f1a74a9249df718fbdef1bd59305913d1126fc06c3e539d94fcdcf9119793088",
+      "references/ai4s-tasks.md": "8a8ed0e252b6b363161bb7190811a54efee9ffb94d1a3309d1d467574b6a50d3",
+      "references/biomedical-tasks.md": "03626e87aca52db50761563cbfcc7cf480d49a0453f0e985957fe5755abfe5bf",
+      "references/data-cleaning.md": "3e11d6e25f08a9ebc147f46ab26f97a5afb42fa977272e2ece662d6942c01bec",
+      "references/diagnostics.md": "bb63d0796a086da1cc545f4e37c2cfe0ac503230047d4d5fe5b2fad91d1fcb02",
+      "references/htca-bboc.md": "7c069b73bf3ed0cc2a8d9370f2757bd90eb8fb0261fc13817046c3389dfa49ea",
+      "references/literature-search.md": "83eb53983ff190814ace776ddcee38273aadeaf035026b148ed7519f9e31e18c",
+      "references/mechanism-experiments.md": "ebbc2df5d809802753412e894f0e7a76b28d29445e7742f97a85c7a53efa0c65",
+      "references/payload-integrity.md": "08d221aee4722340455ed4fe3a127e2415226105d19546df17f09d72ee372c1c",
+      "references/recipes.md": "926917fa414d9636b6e26e00971b7cd9a3aa73c79631156c2b8485acfb21d3e3",
+      "references/research-prompts.md": "542c6d790912b27a92946d5df17bd968b1731c91e82abaea9472734cda50922e",
+      "references/run-artifacts.md": "7c6bbbfb6f08cfdda1340821095737d4743f2b1fd31d183f11cf0466c48452d0",
+      "references/scientific-design.md": "ddcce55003a761df94d4455c5b7fc1b3c1ed9a1fc78cbd3390f13fd90f7aa6ec",
+      "references/silent-failures.md": "9f6aa4e786b2713e6a7285abf6b9e8aaae38ec0ae4f6a791800b0c62439800c7",
+      "scripts/audit_embedding_payload.py": "e14adcfb1296e83fb884973bb90328b0c3fd39ab232170a8a6c73b08b27c5a3c",
+      "scripts/validate_skill.py": "79e515dc27d40a21ffb9121b4519914e093b9c33cb2edc6f70d2054ba286b989",
+      "references/cases/README.md": "e89adc89e3aa8c77d37b5d720e16dd2fd89dddb2ed27fe76d5f9d0506d633f39",
+      "references/cases/scientific-examples.md": "6a5601bbf4e9804cc5aad8ba55e2514318cfa5f5dc671109efb2a1d238b54b77",
+      "references/cases/virtual-cell/data-cleaning.md": "6d15166e63f2236ad122bb89bf7f214e10d76984ddf24409ad40b54808b7895a",
+      "references/cases/virtual-cell/evaluation.md": "c0891413752c96f06e87d308c9a1a5a0e154da50dc662f56f663788219cdd775",
+      "references/cases/virtual-cell/README.md": "53e35736fbd4c2e7e6b69467c81265620fa68f5d2794233265abead5bf5e1802"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+name: 规则或脚本问题
+description: 报告错误行为、过度特化的规则或可复现脚本故障
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: 科学问题与使用环境
+      description: 提供 skill 提交、宿主/版本、实际请求和相关任务契约；不要粘贴凭据或未授权数据。
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 预期与实际行为
+      description: 哪条规则或脚本造成什么结果？适用前提是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 最小复现与证据状态
+      description: 可公开的合成例、命令或轨迹片段；标明实际测量、报告、假设和未核验部分。
+    validations:
+      required: true

@@ -1,0 +1,17 @@
+name: 方法改进或案例贡献
+description: 提议有适用边界的规则、案例或适配器
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的科学训练问题
+      description: 描述现有流程缺少什么；是否只适用于某种领域、表示或模型？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议、证据与失效条件
+      description: 给出可审查的来源、合法反例和验证方法；构造示例请明确标记。
+    validations:
+      required: true

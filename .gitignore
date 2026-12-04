@@ -1,4 +1,27 @@
 .DS_Store
+Thumbs.db
+Desktop.ini
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
 *.log
 .venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Local credentials and generated runs; keep small intentional test fixtures.
+.env
+.env.*
+!.env.example
+/work/
+/outputs/
+/runs/
+/checkpoints/
+/data/

@@ -1,0 +1,14 @@
+# Author intent recorded before blind reading
+
+Audience: a researcher using an AI coding assistant, with basic modelling knowledge but no prior knowledge of this repository or the author's experiences. Do not assume knowledge of skill packaging, AI4S abbreviations or evaluation jargon.
+
+Desired understanding:
+- The deliverable is a reusable instruction/reference/helper package loaded by Codex or Claude Code and applied to an existing scientific modelling project.
+- It helps choose a scientific learning problem and a diagnostic experiment; the scientific task and domain determine representation, constraints and validation.
+- AI4S covers dynamics, physics, chemistry/materials and biomedicine. Virtual-cell experience is optional case material. Routine language-model fine-tuning recipes are complementary specialist tools.
+- Core choices: reuse known knowledge; retain task-relevant information; distinguish constraints inside representations from output feasibility; diagnose negative results before drawing conclusions about an idea.
+- First action: install the current AI4S branch in the correct host directory, explicitly invoke it, and provide the problem, available files and budget. Expected initial output is a concrete next experiment and interpretations.
+- The synthetic evaluator example is a correction to sample weighting with frozen predictions, not a model retraining improvement. Reader should reconstruct baseline=3.6, candidate=1.8 and why lower is better.
+- Value: reduce poorly specified search and experiments that cannot distinguish causes; let evidence guide continue/change/stop choices.
+
+Check reader reproduction against each item using visible README text. A sensible inference without visible support is a communication gap, not a pass. No need to force every detailed technical rule into the landing page.

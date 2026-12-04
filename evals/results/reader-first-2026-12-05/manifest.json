@@ -1,0 +1,20 @@
+{
+  "method": "Three independent readers, each with a clean context and only one README snapshot. No expected answers, author intent, other files, external links or executable tasks supplied. v1 and v2 used the same questions; final used a shorter restatement request. This checks comprehension, not training behavior.",
+  "files": {
+    "v1/README.txt": "f12ad50a7214137cf19233463885695ec26e32d2985d912c5fd73a3f35de459b",
+    "v1/reader.txt": "adfc617829820b368b6dc7e404bd38303fd1d1f04a174dd4492c63e29ce201ae",
+    "v2/README.txt": "41887aa9edc277ffde4ae1fc4acb5754a5af6c83a936f31afb71da35d78df25c",
+    "v2/reader.txt": "c385c472947b94116bf8b01692c72d3d7c599c2821eeceaa3848c5083251a374",
+    "final/README.txt": "376ba07e09583e488e329ec1e7285e5b41adb98e6701e83387f0c0ae3d04c9f5",
+    "final/reader.txt": "1f1a4bbf6927188f2c885c235e81a696b39601492bd720237522d27bfa3eac5e",
+    "author-intent.txt": "a26988430cc3a427eb23722bfee6dd6633b12c2a4997e99df9f69ab4bfb663b9"
+  },
+  "execution_original_sha256": {
+    "v1/README.txt": "f12ad50a7214137cf19233463885695ec26e32d2985d912c5fd73a3f35de459b",
+    "v1/reader.txt": "adfc617829820b368b6dc7e404bd38303fd1d1f04a174dd4492c63e29ce201ae",
+    "v2/README.txt": "41887aa9edc277ffde4ae1fc4acb5754a5af6c83a936f31afb71da35d78df25c",
+    "v2/reader.txt": "c385c472947b94116bf8b01692c72d3d7c599c2821eeceaa3848c5083251a374",
+    "final/README.txt": "376ba07e09583e488e329ec1e7285e5b41adb98e6701e83387f0c0ae3d04c9f5",
+    "final/reader.txt": "f6ef432daba6f302200bbdbe3c40605cb262059369b39edd64ed5015596dad24"
+  }
+}
