@@ -1,12 +1,29 @@
 #!/usr/bin/env python3
 """Validate packaging and eval structure, never claim model/agent behavior passed."""
 import json
+import os
 from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote, urlsplit
 
 import yaml
+
+
+# Local dependencies and generated runs are not part of this skill package.
+# Prune traversal rather than scanning potentially huge environments first.
+LOCAL_DIRS = {'.git', '.venv', 'venv', '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache'}
+ROOT_OUTPUT_DIRS = {'work', 'outputs', 'runs', 'checkpoints', 'data', 'build', 'dist'}
+
+
+def markdown_sources(root):
+    for current, dirs, files in os.walk(root):
+        current = Path(current)
+        excluded = LOCAL_DIRS | (ROOT_OUTPUT_DIRS if current == root else set())
+        dirs[:] = sorted(name for name in dirs if name not in excluded)
+        for name in sorted(files):
+            if name.endswith('.md'):
+                yield current / name
 
 
 def validate(root):
@@ -36,9 +53,7 @@ def validate(root):
     # the repository name; README documents copying it to model-training.
     if len(text.splitlines()) > 500:
         errors.append('Entrypoint exceeds the recommended 500-line budget')
-    for source in sorted(root.rglob('*.md')):
-        if '.git' in source.relative_to(root).parts:
-            continue
+    for source in markdown_sources(root):
         for target in re.findall(r'\]\(([^\s)]+)\)', source.read_text(encoding='utf-8')):
             link = urlsplit(target)
             if link.scheme or link.netloc or not link.path:

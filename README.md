@@ -93,7 +93,7 @@ python -m unittest discover -s tests -v
 git diff --check
 ```
 
-GitHub Actions 按维护者选择保持关闭；维护时在本地运行上述检查，并记录平台、结果和跳过原因。符号链接不可创建时相关保护测试显式跳过。结构检查不验证 Markdown 锚点、宿主自动发现或 agent 决策质量。跨模态行为评估按 [evals/README.md](evals/README.md) 执行并留轨迹，不能以 JSON 可解析替代行为通过。贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)，换行/忽略规则及仓库级配置见 [Git 协作约定](docs/git-workflow.md)。设计调研、取舍与尚未验证范围见 [开源打磨调研](docs/skill-research.md)。
+GitHub Actions 按维护者选择保持关闭；维护时在本地运行上述检查，并记录平台、结果和跳过原因。符号链接不可创建时相关保护测试显式跳过。结构检查排除本地虚拟环境、缓存和根目录的生成产物，不验证 Markdown 锚点、宿主自动发现或 agent 决策质量。跨模态行为评估按 [evals/README.md](evals/README.md) 执行并留轨迹，不能以 JSON 可解析替代行为通过。贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)，换行/忽略规则及仓库级配置见 [Git 协作约定](docs/git-workflow.md)。设计调研见 [开源打磨调研](docs/skill-research.md)，最终审查与试用边界见 [skill-creator 审查](docs/skill-creator-review.md)。
 
 ## 安装
 

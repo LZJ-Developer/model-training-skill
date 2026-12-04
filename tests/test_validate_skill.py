@@ -32,6 +32,18 @@ class PackagingValidationTests(unittest.TestCase):
                 (self.root / 'broken.md').write_text(f'[Link]({target})\n', encoding='utf-8')
                 self.assertTrue(any('missing/escaping' in x for x in MODULE.validate(self.root)))
 
+    def test_local_environment_and_generated_outputs_are_not_package_sources(self):
+        for directory in ['.venv/vendor', 'venv/vendor', 'outputs/run', '.git/notes']:
+            path = self.root / directory / 'README.md'
+            path.parent.mkdir(parents=True)
+            path.write_text('[Local artifact](unavailable.svg)\n', encoding='utf-8')
+        self.assertEqual(MODULE.validate(self.root), [])
+        # Similarly named nested reference folders remain owned documentation.
+        path = self.root / 'references' / 'outputs' / 'guide.md'
+        path.parent.mkdir(parents=True)
+        path.write_text('[Broken package link](missing.md)\n', encoding='utf-8')
+        self.assertTrue(any('missing/escaping' in x for x in MODULE.validate(self.root)))
+
     def test_frontmatter_rejects_invalid_yaml_and_wrong_type(self):
         for value in ['---\nname: [\n---\n', '---\n- item\n---\n', '# no metadata']:
             with self.subTest(value=value):

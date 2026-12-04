@@ -51,12 +51,12 @@ AI4S 还需补充观测/模拟、单位/参考系、初边值、逆问题可识�
 | 表征约束 vs 预测约束 | 按作用对象设计验证，分别检查信息保留与输出可行性 | 不作严格训练/推理二分；PINN 惩罚通常是软约束，约束满足不代表预测正确 |
 | 机制驱动实验与负结果 | 区分实现、信息、优化、交互、评估与假设；有界适配后给四类决策 | 固定配置消融有效但只估条件效果；不把负结果误判整个 idea，也不无限救援 |
 
-直接使用 [研究提示卡](../references/research-prompts.md)；提示效果尚未盲测。补充核验 Information Bottleneck、VICReg 与 I-JEPA 的原始来源，限定“所有压缩有损”“非塌缩即有用”“视觉只有下一帧 loss”等过强表述。详细说明、一手方法实例及适用前提见 [scientific-design.md](../references/scientific-design.md) 与 [mechanism-experiments.md](../references/mechanism-experiments.md)。PINNs、UDE、NeRF、AlphaFold 与 I-JEPA 原始页面已核验；这里只支持实例与概念校准，不声称本项目复现其结果。
+直接使用 [研究提示卡](../references/research-prompts.md)；独立前向试用及效果证据的范围见 [最终审查](skill-creator-review.md)。补充核验 Information Bottleneck、VICReg 与 I-JEPA 的原始来源，限定“所有压缩有损”“非塌缩即有用”“视觉只有下一帧 loss”等过强表述。详细说明、一手方法实例及适用前提见 [scientific-design.md](../references/scientific-design.md) 与 [mechanism-experiments.md](../references/mechanism-experiments.md)。PINNs、UDE、NeRF、AlphaFold 与 I-JEPA 原始页面已核验；这里只支持实例与概念校准，不声称本项目复现其结果。
 
 ## 验证与发布边界
 
 维护者运行 `python scripts/validate_skill.py`、`python -m unittest discover -s tests -v` 和 `git diff --check`；实际结果以本次 PR 检查和提交记录为准。结构校验覆盖元数据、相对文件链接和 eval schema，不覆盖锚点与宿主发现。
 
-本次 Windows 本机结果：29 项 unittest 中 28 通过、1 项因符号链接创建权限不足跳过；hardlink 保护已通过。skill-creator 快速校验、仓库校验和 diff 检查通过。按维护者明确选择，GitHub Actions 保持 `enabled=false`，移除工作流配置；未宣称 Linux/托管 Windows 验证通过。
+最终审查后的 Windows 本机结果：30 项 unittest 中 29 通过、1 项因符号链接创建权限不足跳过；hardlink 保护已通过。skill-creator 快速校验、仓库校验和 diff 检查通过。按维护者明确选择，GitHub Actions 保持 `enabled=false`，移除工作流配置；未宣称 Linux/托管 Windows 验证通过。
 
-未在本次完成：所有模态的真实训练、真实受限数据复现、跨模型/宿主的自动触发率和独立行为胜率测试。本次新增行为用例尚未作为盲测运行，不填入通过率。二维 `.npy` 探针的合成故障注入也不能证明影像、EHR 或分子管线已经接入检查。实际接入由宿主项目完成并验证失败传播。
+未在本次完成：所有模态的真实训练、真实受限数据复现、跨模型/宿主的自动触发率和独立行为胜率测试。25 个行为场景尚未全量执行；最终审查另用两个合成任务做前后独立试用，不据此填写总体通过率。二维 `.npy` 探针的合成故障注入也不能证明影像、EHR 或分子管线已经接入检查。实际接入由宿主项目完成并验证失败传播。
