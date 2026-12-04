@@ -1,5 +1,7 @@
 # 开源打磨：训练 Skill 调研与设计取舍
 
+面向使用者的首页展示方式另见 [README 调研与改版](readme-design.md)。早期清洗指南还参考了 [Anthropic bio-research skills](https://github.com/anthropics/knowledge-work-plugins) 与 [magnus919/agent-skills](https://github.com/magnus919/agent-skills)；虚拟细胞案例来自维护者使用 [PIE](https://github.com/ArcInstitute/pie) 式模型的脱敏记录，详细来源状态保留在案例中。
+
 调研日期：2026-12-05。基础版本：main `a7dd708`；待合入 PR #3 的 `48050fb` 作为本次实现起点。最终目标是 AI4S 科学模型训练与实验方法 skill；生物医学作为领域分支，虚拟细胞进一步下沉为独立案例包。常规 LLM 后训练操作不是主用途，科学任务使用语言模型仍在范围内；不扩成所有机器学习 API 的百科。
 
 ## 取样与证据

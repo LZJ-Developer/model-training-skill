@@ -28,6 +28,6 @@ git diff --check
 
 PR 说明问题、最终行为、验证证据与未验证范围，关联已有 issue/PR。原有规则移入案例时保持可追溯内容和有效链接。合并前检查本地验证记录、差异和来源；不要为了主张普适性删除合法例外。GitHub Actions 按维护者选择关闭。
 
-版本更新需核对 `SKILL.md` metadata、README 安装说明、引用与打包内容。安装者固定已审阅的提交；发布版本应记录对应 SHA，不将分支名当不可变版本。当前 `2.0.0` 是拟发布版本，存在该字段不代表已创建 Git tag 或 GitHub release。
+版本更新需核对 `SKILL.md` metadata、README 安装说明、引用与打包内容。日常试用可跟随开发分支；复现实验时记录并固定完整提交 SHA，发布版本记录对应 SHA。当前 `2.0.0` 是拟发布版本，存在该字段不代表已创建 Git tag 或 GitHub release。
 
 Git 的版本化规则、可选本地配置及 GitHub 设置见 [Git 协作约定](docs/git-workflow.md)。
